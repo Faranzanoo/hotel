@@ -1,0 +1,15 @@
+# rahasia & konfigurasi lokal
+config.php
+.env
+.env.*
+
+# hasil kemasan & berkas sistem
+*.zip
+*.log
+Thumbs.db
+.DS_Store
+
+# bukti denda (unggahan pengguna)
+uploads/denda/*
+!uploads/denda/index.html
+!uploads/denda/.htaccess

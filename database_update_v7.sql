@@ -1,0 +1,9 @@
+-- Jalankan SETELAH database_update_v6.sql (cukup sekali).
+CREATE TABLE promo(id INT AUTO_INCREMENT PRIMARY KEY,kode VARCHAR(20) NOT NULL UNIQUE,jenis ENUM('persen','nominal') NOT NULL,nilai INT NOT NULL,min_malam TINYINT NOT NULL DEFAULT 1,berlaku_dari DATE NOT NULL,berlaku_sampai DATE NOT NULL,kuota INT NOT NULL DEFAULT 0,terpakai INT NOT NULL DEFAULT 0,aktif TINYINT NOT NULL DEFAULT 1) ENGINE=InnoDB;
+ALTER TABLE reservasi ADD COLUMN kode_promo VARCHAR(20) NULL, ADD COLUMN diskon INT NOT NULL DEFAULT 0;
+CREATE TABLE ulasan(id INT AUTO_INCREMENT PRIMARY KEY,reservasi_id INT NOT NULL UNIQUE,user_id INT NULL,tipe_id INT NOT NULL,rating TINYINT NOT NULL,komentar VARCHAR(500) NULL,dibuat TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(reservasi_id) REFERENCES reservasi(id) ON DELETE CASCADE,FOREIGN KEY(tipe_id) REFERENCES tipe_kamar(id) ON DELETE CASCADE) ENGINE=InnoDB;
+CREATE TABLE reset_password(id INT AUTO_INCREMENT PRIMARY KEY,user_id INT NOT NULL,token_hash CHAR(64) NOT NULL,kedaluwarsa DATETIME NOT NULL,dipakai TINYINT NOT NULL DEFAULT 0,FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE) ENGINE=InnoDB;
+INSERT INTO role_permission(role,permission) VALUES('admin','promo');
+INSERT INTO promo(kode,jenis,nilai,min_malam,berlaku_dari,berlaku_sampai,kuota) VALUES('HEMAT10','persen',10,1,'2026-01-01','2027-12-31',0),('LIBURAN100','nominal',100000,2,'2026-01-01','2027-12-31',100);
+-- ulasan contoh (data demo) untuk sebagian reservasi selesai
+INSERT INTO ulasan(reservasi_id,user_id,tipe_id,rating,komentar) SELECT r.id,NULL,k.tipe_id,3+MOD(r.id DIV 15,3),CASE MOD(r.id,4) WHEN 0 THEN 'Kamar bersih dan nyaman, staf ramah.' WHEN 1 THEN 'Lokasi strategis, sarapan enak.' WHEN 2 THEN 'Sesuai harga, pasti menginap lagi.' ELSE 'Pelayanan cepat saat check-in.' END FROM reservasi r JOIN kamar k ON k.id=r.kamar_id WHERE r.status='checkout' AND r.user_id IS NULL AND MOD(r.id,15)=0;

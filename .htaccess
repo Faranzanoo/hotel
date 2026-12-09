@@ -1,0 +1,20 @@
+# Pengamanan dasar. Taruh di folder root aplikasi (satu folder dengan index.php).
+Options -Indexes
+
+# File yang tidak boleh diunduh lewat browser (skema/data SQL, dokumen, skrip, konfigurasi)
+<IfModule mod_authz_core.c>
+  <FilesMatch "(\.(sql|md|py|log|bak|ini|dist|zip|gz)$|^(config|config\.example|inc)\.php$|^\.git)">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  <FilesMatch "(\.(sql|md|py|log|bak|ini|dist|zip|gz)$|^(config|config\.example|inc)\.php$|^\.git)">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>
+
+# Folder/berkas tersembunyi yang tidak boleh sampai ke web: .git (riwayat kode & token remote), .env, .svn, dll.
+<IfModule mod_alias.c>
+  RedirectMatch 404 /\.(git|svn|hg|env|idea|vscode|DS_Store)
+</IfModule>
