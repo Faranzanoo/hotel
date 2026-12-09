@@ -93,3 +93,9 @@ database_lengkap.sql                                      skema + data demo (sat
 ## Sumber data demo
 
 Dataset *Hotel Booking Demand* (Antonio, de Almeida & Nunes, 2019, CC BY 4.0), diolah untuk aplikasi ini.
+
+## Hak cipta
+
+© 2026 Titan Faranzano. Seluruh hak dilindungi.
+
+Kode ini dipublikasikan sebagai bukti karya pribadi (UAS Pemrograman Web) dan untuk dilihat atau dipelajari. Penyalinan, penggunaan ulang, atau distribusi memerlukan izin tertulis dari pemilik. Data pada database demo bersifat fiktif dan sintetis, bersumber dari sampel dataset Hotel Booking Demand (Antonio dkk., 2019, CC BY 4.0).
